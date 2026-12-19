@@ -1,6 +1,6 @@
 # ArchViz Studio · Public Edition
-$
-[正式体验 ArchViz Studio](https://archviz-studio-public.vercel.app/)$
+
+[正式体验 ArchViz Studio](https://archviz-studio-public.vercel.app/)
 
 建筑可视化提示词工作台。支持 WebGL 2 专业镜头、参考图用途筛选、通道图编辑、双语提示词和本地规则生成。
 

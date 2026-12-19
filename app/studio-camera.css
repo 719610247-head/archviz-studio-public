@@ -1,0 +1,79 @@
+/* Camera controls inherit the homepage V2.1 surface, typography and state tokens. */
+.studio-home.v21 .camera-workbench {
+  width: min(1520px, calc(100vw - var(--space-4)));
+  max-height: 94dvh;
+  border: 1px solid var(--rim);
+  border-radius: var(--radius-panel);
+  padding: var(--space-3);
+  color: var(--studio-ink);
+  font-family: inherit;
+  background: var(--studio-paper);
+  box-shadow: var(--glass-edge),var(--lift);
+}
+@supports (backdrop-filter: blur(16px)) {
+  .studio-home.v21 .camera-workbench { background: linear-gradient(125deg,var(--studio-rim),var(--studio-glass)); backdrop-filter: blur(22px); }
+}
+.camera-heading,.camera-usage,.camera-actions,.camera-editor .transport {display:flex;align-items:center;justify-content:space-between;gap:var(--space-2);flex-wrap:wrap}
+.camera-workbench .camera-heading h2 {font-weight:550;font-size:clamp(23px,2vw,30px);margin:0}
+.camera-heading h3 {font-size:18px;margin:0}
+.camera-usage {margin:var(--space-2) 0;justify-content:flex-start}
+.camera-workbench .studio-button,.camera-workbench .studio-link,.camera-workbench select,.camera-workbench input {font:inherit}
+.camera-workbench .studio-button,.camera-editor .chips button {
+  background:var(--well);border:1px solid var(--hair);border-radius:var(--radius-control);
+  color:var(--studio-ink);box-shadow:var(--glass-edge);padding:6px 12px;
+}
+.camera-workbench .studio-button[aria-pressed=true],.camera-editor .chips button.on {background:var(--pressed);color:var(--blue);border-color:var(--studio-selected-line)}
+.camera-workbench :is(button,select,input,summary) {transition:background var(--studio-fast) var(--studio-ease),border-color var(--studio-fast),transform var(--studio-fast)}
+.camera-workbench :is(button,select):hover:not(:disabled) {border-color:var(--studio-selected-line);color:var(--blue)}
+.camera-workbench button:active:not(:disabled){transform:scale(.98)}
+.camera-workbench :focus-visible {outline:2px solid var(--studio-accent);outline-offset:2px}
+.camera-editor {display:grid;grid-template-columns:minmax(0,7fr) minmax(290px,3fr);gap:var(--space-2);align-items:start}
+.studio-home.v21 .camera-editor .camera-panel {padding:var(--space-2);border-radius:var(--radius-panel);min-width:0}
+.camera-editor .stage {position:relative;isolation:isolate;overflow:hidden;touch-action:none;user-select:none;cursor:grab;height:clamp(300px,49dvh,680px);border:1px solid var(--hair);border-radius:var(--radius-control);margin:var(--space-1) 0;background:var(--studio-line)}
+.camera-editor .stage:active {cursor:grabbing}
+.camera-editor #frame {position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);outline:1px solid var(--hair);box-shadow:var(--control-shadow);overflow:hidden}
+.camera-editor #frame canvas,.camera-editor #guides {position:absolute;inset:0;width:100%;height:100%}
+.camera-editor #guides,.camera-editor #pivotMark {pointer-events:none}
+.camera-editor #guides i {position:absolute;background:color-mix(in srgb,var(--studio-ink) 38%,transparent)}
+.camera-editor #guides .horizon {height:0!important;background:none;border-top:1px dashed var(--blue);transform-origin:center}
+.camera-editor #pivotMark {position:absolute;width:12px;height:12px;border:2px solid var(--blue);border-radius:50%;transform:translate(-50%,-50%)}
+.camera-editor .stageTop,.camera-editor .cube {position:absolute;top:var(--space-1)}
+.camera-editor .stageTop {left:var(--space-1)}
+.camera-editor .cube {right:var(--space-1);display:grid;justify-items:center}
+.camera-editor .cube svg {width:82px;height:82px}
+.camera-editor .cube :is(polygon,circle) {stroke:var(--studio-muted);stroke-width:1;cursor:pointer}
+.camera-editor .cube-corner {fill:var(--studio-surface)}
+.camera-editor .cube :is(polygon,circle):hover {fill:var(--studio-accent-soft);stroke:var(--blue)}
+.camera-editor .cube text {pointer-events:none;font:10px var(--studio-font);fill:var(--ink)}
+.camera-editor #note {position:absolute;left:50%;bottom:8px;transform:translateX(-50%);background:var(--studio-glass);border-radius:var(--radius-control);padding:4px 10px;pointer-events:none}
+.camera-editor #note:empty,.camera-message:empty,.camera-editor [hidden] {display:none!important}
+.camera-editor .stage select {max-width:150px;background:var(--studio-glass);height:32px;padding:0 6px;font-size:13px}
+.camera-editor #tools,.camera-editor .chips {display:flex;flex-wrap:wrap;gap:4px}
+.studio-home.v21 .camera-editor #tools button,.camera-editor .chips button {display:inline-flex;gap:4px;align-items:center;font-size:13px;padding:5px 8px}
+.camera-editor #tools svg {width:16px;height:16px}
+.camera-editor .readout,.camera-reading p {font-size:13px;color:var(--studio-muted);font-variant-numeric:tabular-nums}
+.camera-editor p {margin:var(--space-1) 0 0}
+.camera-editor #fields {max-height:calc(49dvh + 58px);min-height:250px;overflow:auto;scrollbar-width:thin}
+.camera-editor details {border-top:1px solid var(--hair);padding:0}
+.camera-editor details:first-child {margin-top:var(--space-1)}
+.camera-workbench summary,.camera-reference summary {padding:8px 0;cursor:pointer;font-weight:500}
+.camera-editor .body {display:grid;gap:var(--space-1);padding:0 2px var(--space-1)}
+.camera-editor .row {display:flex;align-items:center;justify-content:space-between;gap:var(--space-1);font-size:14px}
+.camera-editor .row :is(select,input) {min-width:0;width:53%;height:32px;padding:2px 8px;border:1px solid var(--hair);border-radius:var(--radius-control);background:var(--well);color:var(--ink);font-variant-numeric:tabular-nums}
+.camera-editor .row input[type=checkbox] {width:16px;height:16px;accent-color:var(--blue)}
+.camera-reading {margin:var(--space-1) 0}
+.camera-actions {justify-content:flex-start;border-top:1px solid var(--hair);padding-top:var(--space-2)}
+.camera-actions>div {margin-left:auto}
+.camera-workbench .camera-actions .studio-primary {background:var(--studio-accent);color:var(--studio-surface);border-radius:var(--radius-control);border:0;padding:8px 18px}
+.camera-workbench .camera-actions .studio-primary:hover {background:var(--studio-accent-hover);color:var(--studio-surface)}
+.camera-reference img,.camera-legacy canvas {display:block;max-width:100%;max-height:55dvh;height:auto;object-fit:contain;margin:var(--space-1) 0}
+.camera-reference img {border-radius:var(--radius-control)}
+@media(max-width:800px) {
+  .studio-home.v21 .camera-workbench {width:calc(100vw - 12px);max-height:97dvh;padding:12px}
+  .camera-editor {grid-template-columns:1fr}.camera-editor .stage {height:clamp(290px,48dvh,500px)}
+  .camera-editor #fields {max-height:none;min-height:0}.camera-editor .cube svg {width:58px;height:58px}
+  .camera-actions>div {margin-left:0}
+}
+@media(prefers-reduced-transparency:reduce),(prefers-contrast:more) {
+  .studio-home.v21 .camera-workbench {background:var(--studio-paper);backdrop-filter:none}
+}

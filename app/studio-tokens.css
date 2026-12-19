@@ -1,0 +1,37 @@
+.studio-home {
+  --studio-paper: #f2f3f5;
+  --studio-surface: #fff;
+  --studio-field: #f8f9fa;
+  --studio-ink: #1d1d1f;
+  --studio-muted: #62646c;
+  --studio-line: #dde0e5;
+  --studio-accent: #0071e3;
+  --studio-accent-hover: #005bbd;
+  --studio-accent-soft: #eaf3ff;
+  --studio-selected-line: #9bbfe9;
+  --studio-disabled: #e2e5e9;
+  --studio-glass: rgb(255 255 255 / 78%);
+  --studio-rim: rgb(255 255 255 / 90%);
+  --studio-font: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", system-ui, sans-serif;
+  --space-1: 8px;
+  --space-2: 16px;
+  --space-3: 24px;
+  --space-4: 32px;
+  --radius-control: 12px;
+  --radius-panel: 24px;
+  --studio-shadow: 0 8px 28px -14px rgb(34 40 52 / 16%), inset 0 0 0 1px var(--studio-rim);
+  --control-shadow: 0 2px 4px rgb(25 35 50 / 6%);
+  --studio-fast: 180ms;
+  --studio-fold: 280ms;
+  --studio-ease: cubic-bezier(.2,.7,.2,1);
+  --studio-gutter: clamp(12px, 2vw, 32px);
+}
+
+.studio-home.v21 {
+  --ink:#212323; --secondary:#535858; --hair:rgba(71,68,61,.16);
+  --rim:rgba(255,255,255,.82); --glass:rgba(249,249,247,.57);
+  --well:rgba(255,255,255,.48); --pressed:#e0ebfc; --blue:#155bc6;
+  --studio-ink:var(--ink); --studio-muted:var(--secondary);
+  --glass-edge:inset 0 1px 0 var(--rim),inset 0 -1px 0 rgba(255,255,255,.44);
+  --lift:0 12px 42px -27px rgba(44,40,37,.46);
+}

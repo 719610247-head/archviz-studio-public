@@ -683,14 +683,14 @@ export function StudioWorkbench() {
               : "")}</p>
           </> : <div className="studio-empty">
             <figure className="studio-demo">
-              <img ref={previewImage} src={pavilionImage} alt={zh ? "滨水公共建筑效果图参考" : "Waterfront pavilion atmosphere reference"}
+              <img ref={previewImage} src={pavilionImage} alt={publicEdition ? (zh?"公开展亭示意图":"Public pavilion illustration") : zh ? "滨水公共建筑效果图参考" : "Waterfront pavilion atmosphere reference"}
                 onError={event => {
                   const image = event.currentTarget;
                   if (image.getAttribute("src") === pavilionImage) image.src = exampleOriginal.url;
                 }} />
               <figcaption>
-                <span className="studio-preview-label">{zh ? "效果图参考" : "Atmosphere reference"}</span>
-                <strong>{zh ? "滨水公共建筑" : "Waterfront architecture"}</strong>
+                <span className="studio-preview-label">{publicEdition ? (zh?"原创示意":"Original illustration") : zh ? "效果图参考" : "Atmosphere reference"}</span>
+                <strong>{publicEdition ? (zh?"庭院展亭":"Courtyard pavilion") : zh ? "滨水公共建筑" : "Waterfront architecture"}</strong>
 
               </figcaption>
             </figure>

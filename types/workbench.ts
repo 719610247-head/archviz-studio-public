@@ -14,6 +14,7 @@ export type ReferenceGroupStatus = "observed" | "unknown" | "out-of-scope";
 export type ReferenceStatusMap = Partial<Record<ReferenceSection, ReferenceGroupStatus>>;
 
 export interface VisualElement {
+  facts?: import("@/lib/referenceFacts").ReferenceFact[];
   purpose?: import("@/lib/referencePurpose").Purpose;
   section?: ReferenceSection;
   id: string;
@@ -33,6 +34,9 @@ export interface RegionalControl {
 }
 
 export interface ReferenceControl {
+  facts?: import("@/lib/referenceFacts").ReferenceFact[];
+  purpose?: import("@/lib/referenceFacts").Purpose;
+  sourceId?: string;
   section?: ReferenceSection;
   sourceName?: string;
   category: Bilingual;
@@ -42,11 +46,15 @@ export interface ReferenceControl {
 export interface CinematicSelection {
   id: string;
   dimensions: StyleDimension[];
+  intensity?: number;
 }
 
 export interface ImagingSelection {
   base?: string;
   filter?: string;
+  grade?: string;
+  polarizer?: string;
+  exposure?: string;
 }
 
 export interface InspirationDirection extends Bilingual {

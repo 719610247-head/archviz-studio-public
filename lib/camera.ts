@@ -97,14 +97,23 @@ export function validateCameraSuggestions(value: unknown): CameraSuggestions {
   return result;
 }
 
+export function validateCameraExpression(value:unknown):CameraSettings["expression"]{
+  if(!value || typeof value!=="object")return;
+  const sample=value as NonNullable<CameraSettings["expression"]>;
+  const aperture=[1.4,2.8,4,5.6,8,11,16].includes(sample.aperture??0)?sample.aperture:undefined;
+  const depth=sample.depth && ["shallow","moderate","deep"].includes(sample.depth)?sample.depth:undefined;
+  const motion=sample.motion && ["freeze","blur","long"].includes(sample.motion)?sample.motion:undefined;
+  return aperture || depth || motion ? {aperture,depth,motion} : undefined;
+}
 export function validateCameraSettings(value: unknown): CameraSettings | undefined {
+  const expression=value && typeof value==="object" && "expression" in value ? validateCameraExpression(value.expression) : undefined;
   if (value && typeof value === "object" && "shot" in value) {
     const restored = readShot(value.shot);
-    if (restored) return restored;
+    if (restored) return {...restored,expression};
   }
   const suggestion = validateCameraSuggestions(value);
   if (!Object.keys(defaultCamera).every(key => Object.hasOwn(suggestion, key))) return undefined;
-  const camera = { ...defaultCamera, ...suggestion };
+  const camera = { ...defaultCamera, ...suggestion, expression };
   return camera.face ? cameraForFace(camera.face, camera) : camera;
 }
 
@@ -228,7 +237,23 @@ export function suggestCameraLocally(text: string, current: CameraSettings): Cam
   return { ...settings, ...exact };
 }
 
-export function cameraInstruction(camera: CameraSettings, preview = false): Bilingual {
+export function cameraInstruction(camera:CameraSettings,preview=false):Bilingual{
+  const sentence=geometricInstruction(camera);
+  const expr=camera.expression;
+  if(!expr || preview)return sentence;
+  const depth=expr.depth === "shallow" ? {zh:"浅景深意向；保持主要构件清楚",en:"Suggest shallow depth of field while keeping primary elements sharp"}:
+    expr.depth==="moderate"?{zh:"中等景深，主体与相邻构件清楚",en:"Use moderate depth of field with the subject and neighboring elements readable"}:
+    expr.depth==="deep"?{zh:"近远层次保持清楚",en:"Keep foreground and background legible"}:undefined;
+  const motion=expr.motion==="freeze"?{zh:"凝固配景的瞬间",en:"Freeze incidental motion"}:
+    expr.motion==="blur"?{zh:"仅让确实运动的配景留下轻微轨迹",en:"Keep subtle motion trails on moving entourage only"}:
+    expr.motion==="long"?{zh:"长曝光观感，仅在实际有运动的元素上形成轨迹",en:"Suggest long exposure with trails only on genuinely moving elements"}:undefined;
+  const aperture=expr.aperture && camera.projection!=="orthographic"?{zh:"参考 f/"+expr.aperture+" 的摄影景深意向",en:"Use f/"+expr.aperture+" as a photographic depth-of-field cue"}:undefined;
+  const extras=[aperture,depth,motion];
+  return {zh:[sentence.zh,...extras.map(x=>x?.zh)].filter(Boolean).join("。").replace(/。。/g,"。"),
+    en:[sentence.en,...extras.map(x=>x?.en)].filter(Boolean).join(". ").replace(/\.\./g,".")};
+}
+
+function geometricInstruction(camera: CameraSettings): Bilingual {
   if (camera.shot) return camera.shot.description;
   if (camera.projection!=="fisheye") return describeView(viewFromCamera(camera));
   const angle=viewValue(camera);

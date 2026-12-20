@@ -1,5 +1,6 @@
 "use client";
 
+import { compileReference } from "@/lib/referencePurpose";
 import { referenceSectionFor, referenceSectionLabels, referenceSections } from "@/data/referenceSections";
 import type { Locale, ReferenceStatusMap, VisualElement } from "@/types/workbench";
 
@@ -57,7 +58,7 @@ export function StudioReferenceAnalysis({ locale, elements, statuses, selected, 
                 <span>{item.description[locale]}</span>
                 {item.evidence[locale] !== item.description[locale] && <span className="studio-muted">
                   {zh ? "依据 · " : "Evidence · "}{item.evidence[locale]}</span>}
-                <span className="studio-reference-instruction">{zh ? "可采用 · " : "Use · "}{item.instruction[locale]}</span>
+                <span className="studio-reference-instruction">{zh ? "写入成稿 · " : "Compiled · "}{compileReference(item)?.instruction[locale] ?? (zh?"没有匹配的结构化属性":"No matching structured facts")}</span>
               </span>
             </label><details className="studio-detail-edit"><summary>{zh?"编辑指令":"Edit direction"}</summary>
               <textarea aria-label={zh?"参考要素指令":"Reference instruction"} value={item.instruction[locale]} maxLength={750} onChange={e=>onEdit(item.id,e.target.value)} />

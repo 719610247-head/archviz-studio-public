@@ -34,6 +34,7 @@ export function ReferenceDirections({image,locale,update,adopt}:Props){
       {zh?"生成时使用本图已采纳的要素":"Include adopted details in this prompt"}</label>
     {purpose && <details><summary>{zh?"手动参考要求":"Manual reference direction"}</summary>
       <label>{zh?"适用范围":"Purpose"} <select value={purpose} onChange={e=>setChosen(e.target.value as Purpose)}>{allowed.map(p=><option key={p} value={p}>{referencePurposes[p][locale]}</option>)}</select></label>
+      <p className="studio-muted">{zh?"本图只编译所选用途能识别的属性。其他硬性要求请填到画面需求。":"This reference contributes recognized attributes for the selected purpose. Put other hard requirements in the brief."}</p>
       <textarea aria-label={zh?"手动参考要求":"Manual direction"} value={text} maxLength={750} rows={2} onChange={e=>setText(e.target.value)}/>
       <button className="studio-button" disabled={!text.trim()} onClick={add}>{zh?"采纳这条要求":"Adopt direction"}</button>
     </details>}

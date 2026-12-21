@@ -5,6 +5,7 @@ import "./studio-home.css";
 import "./studio-glass.css";
 import "./studio-stroke.css";
 import "./studio-camera.css";
+import "./visual.css";
 import type { Metadata } from "next";
 
 export const metadata: Metadata = {

@@ -141,3 +141,9 @@
 .studio-home.v21 .studio-map canvas {height:auto;object-fit:fill}
 .studio-home.v21 .studio-conflict {border-inline-start:3px solid var(--blue);padding-inline-start:var(--space-1);color:var(--ink)}
 .studio-home.v21 .studio-region :is(input,select,textarea) {min-width:0;max-width:100%;font:inherit}
+
+.studio-professional-knowledge {margin-block:var(--space-1);min-width:0}
+.studio-professional-knowledge > summary {cursor:pointer;padding-block:var(--space-1)}
+.studio-professional-cards {max-height:20rem;overflow:auto;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(15rem,100%),1fr));gap:var(--space-1)}
+.studio-professional-cards details {border:1px solid var(--studio-rim,#d7d9df);border-radius:var(--radius-control);padding:var(--space-1);min-width:0}
+.studio-imaging-group {min-width:0}

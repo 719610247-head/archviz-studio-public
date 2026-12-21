@@ -1,0 +1,1262 @@
+{
+ "one": {
+  "scene": "W",
+  "colors": [
+   "#e1e4e1",
+   "#e2e7e5",
+   "#e2e7e5",
+   "#f3f1eb",
+   "#f3f1eb"
+  ]
+ },
+ "two": {
+  "scene": "W",
+  "colors": [
+   "#d1d5d6",
+   "#e1e6e4",
+   "#e2e7e5",
+   "#f3f1eb",
+   "#f3f1eb"
+  ]
+ },
+ "three": {
+  "scene": "W",
+  "colors": [
+   "#dee2e1",
+   "#e1e6e4",
+   "#e2e7e5",
+   "#e8ebe8",
+   "#f3f1eb"
+  ]
+ },
+ "standard": {
+  "scene": "W",
+  "colors": [
+   "#e2e7e5",
+   "#e2e7e5",
+   "#e2e7e5",
+   "#f3f1eb",
+   "#f3f1eb"
+  ]
+ },
+ "iso": {
+  "scene": "W",
+  "colors": [
+   "#dfe4e2",
+   "#e1e6e4",
+   "#e1e6e4",
+   "#e2e7e5",
+   "#fdfcf5"
+  ]
+ },
+ "axon": {
+  "scene": "W",
+  "colors": [
+   "#dee2e1",
+   "#e1e6e4",
+   "#e1e6e4",
+   "#e2e7e5",
+   "#fdfcf5"
+  ]
+ },
+ "eye": {
+  "scene": "W",
+  "colors": [
+   "#d1d6d4",
+   "#e1e6e4",
+   "#e2e7e5",
+   "#f3f1eb",
+   "#f3f1eb"
+  ]
+ },
+ "low": {
+  "scene": "W",
+  "colors": [
+   "#dee2e1",
+   "#e2e7e5",
+   "#e2e7e5",
+   "#e2e7e5",
+   "#f3f1eb"
+  ]
+ },
+ "raised": {
+  "scene": "W",
+  "colors": [
+   "#dee2e1",
+   "#e1e6e4",
+   "#e2e7e5",
+   "#ecede8",
+   "#f3f1eb"
+  ]
+ },
+ "aerial": {
+  "scene": "W",
+  "colors": [
+   "#e0e5e3",
+   "#e1e6e4",
+   "#e1e6e4",
+   "#e2e7e5",
+   "#fdfcf5"
+  ]
+ },
+ "top": {
+  "scene": "W",
+  "colors": [
+   "#e1e6e4",
+   "#e2e7e5",
+   "#e4e7e3",
+   "#fdfcf5",
+   "#fdfcf5"
+  ]
+ },
+ "symmetry": {
+  "scene": "W",
+  "colors": [
+   "#e1e4e1",
+   "#e2e7e5",
+   "#e2e7e5",
+   "#f3f1eb",
+   "#f3f1eb"
+  ]
+ },
+ "thirds": {
+  "scene": "W",
+  "colors": [
+   "#dadfdd",
+   "#e1e6e4",
+   "#e2e7e5",
+   "#e2e7e5",
+   "#f3f1eb"
+  ]
+ },
+ "wide": {
+  "scene": "W",
+  "colors": [
+   "#dbe0de",
+   "#e1e6e4",
+   "#e2e7e5",
+   "#e2e7e5",
+   "#e8e8e4"
+  ]
+ },
+ "detail": {
+  "scene": "W",
+  "colors": [
+   "#c7cdd2",
+   "#f3f1eb",
+   "#f3f1eb",
+   "#f3f1eb",
+   "#f3f1eb"
+  ]
+ },
+ "lens-14": {
+  "scene": "W",
+  "colors": [
+   "#dee2e1",
+   "#e2e7e5",
+   "#e2e7e5",
+   "#e2e7e5",
+   "#e2e7e5"
+  ]
+ },
+ "match-14": {
+  "scene": "W",
+  "colors": [
+   "#dfe4e2",
+   "#e2e7e5",
+   "#e2e7e5",
+   "#e2e7e5",
+   "#f3f1eb"
+  ]
+ },
+ "lens-18": {
+  "scene": "W",
+  "colors": [
+   "#dce1e0",
+   "#e1e6e4",
+   "#e2e7e5",
+   "#e2e7e5",
+   "#e2e7e5"
+  ]
+ },
+ "match-18": {
+  "scene": "W",
+  "colors": [
+   "#dee2e1",
+   "#e2e7e5",
+   "#e2e7e5",
+   "#e2e7e5",
+   "#f3f1eb"
+  ]
+ },
+ "lens-20": {
+  "scene": "W",
+  "colors": [
+   "#dce1e0",
+   "#e1e6e4",
+   "#e2e7e5",
+   "#e2e7e5",
+   "#e2e7e5"
+  ]
+ },
+ "match-20": {
+  "scene": "W",
+  "colors": [
+   "#dce1e0",
+   "#e2e7e5",
+   "#e2e7e5",
+   "#e2e7e5",
+   "#f3f1eb"
+  ]
+ },
+ "lens-24": {
+  "scene": "W",
+  "colors": [
+   "#dbe0de",
+   "#e1e6e4",
+   "#e2e7e5",
+   "#e2e7e5",
+   "#e2e7e5"
+  ]
+ },
+ "match-24": {
+  "scene": "W",
+  "colors": [
+   "#dadfdd",
+   "#e1e6e4",
+   "#e2e7e5",
+   "#e9eae5",
+   "#f3f1eb"
+  ]
+ },
+ "lens-28": {
+  "scene": "W",
+  "colors": [
+   "#dce1e0",
+   "#e1e6e4",
+   "#e2e7e5",
+   "#e2e7e5",
+   "#e2e7e5"
+  ]
+ },
+ "match-28": {
+  "scene": "W",
+  "colors": [
+   "#dadfdd",
+   "#e1e6e4",
+   "#e2e7e5",
+   "#f1f0ea",
+   "#f3f1eb"
+  ]
+ },
+ "lens-35": {
+  "scene": "W",
+  "colors": [
+   "#dadfdd",
+   "#e1e6e4",
+   "#e2e7e5",
+   "#e2e7e5",
+   "#e2e7e5"
+  ]
+ },
+ "match-35": {
+  "scene": "W",
+  "colors": [
+   "#d2d6d7",
+   "#e1e6e4",
+   "#e2e7e5",
+   "#f3f1eb",
+   "#f3f1eb"
+  ]
+ },
+ "lens-50": {
+  "scene": "W",
+  "colors": [
+   "#dadfdd",
+   "#e1e6e4",
+   "#e2e7e5",
+   "#e2e7e5",
+   "#f3f1eb"
+  ]
+ },
+ "match-50": {
+  "scene": "W",
+  "colors": [
+   "#d1d5d6",
+   "#e1e6e4",
+   "#e2e7e5",
+   "#f3f1eb",
+   "#f3f1eb"
+  ]
+ },
+ "lens-85": {
+  "scene": "W",
+  "colors": [
+   "#c7cdd2",
+   "#e0e5e3",
+   "#e2e7e5",
+   "#f3f1eb",
+   "#f3f1eb"
+  ]
+ },
+ "match-85": {
+  "scene": "W",
+  "colors": [
+   "#c7cdd2",
+   "#e0e5e3",
+   "#e2e7e5",
+   "#e2e7e5",
+   "#f3f1eb"
+  ]
+ },
+ "lens-100": {
+  "scene": "W",
+  "colors": [
+   "#c7cdd2",
+   "#e0e5e3",
+   "#e2e7e5",
+   "#f3f1eb",
+   "#f3f1eb"
+  ]
+ },
+ "match-100": {
+  "scene": "W",
+  "colors": [
+   "#c8cfd1",
+   "#e0e5e3",
+   "#e2e7e5",
+   "#e2e7e5",
+   "#f3f1eb"
+  ]
+ },
+ "lens-135": {
+  "scene": "W",
+  "colors": [
+   "#c7cdd2",
+   "#e2e7e5",
+   "#f3f1eb",
+   "#f3f1eb",
+   "#f3f1eb"
+  ]
+ },
+ "match-135": {
+  "scene": "W",
+  "colors": [
+   "#c7cdd2",
+   "#e0e5e3",
+   "#e2e7e5",
+   "#e2e7e5",
+   "#f3f1eb"
+  ]
+ },
+ "lens-200": {
+  "scene": "W",
+  "colors": [
+   "#c7cdd2",
+   "#f3f1eb",
+   "#f3f1eb",
+   "#f3f1eb",
+   "#f3f1eb"
+  ]
+ },
+ "match-200": {
+  "scene": "W",
+  "colors": [
+   "#c7cdd2",
+   "#e0e5e3",
+   "#e2e7e5",
+   "#e2e7e5",
+   "#f3f1eb"
+  ]
+ },
+ "scene-A": {
+  "scene": "A",
+  "colors": [
+   "#282e23",
+   "#514810",
+   "#6a584a",
+   "#8b7941",
+   "#a9a18d"
+  ]
+ },
+ "scene-B": {
+  "scene": "B",
+  "colors": [
+   "#483a2c",
+   "#60544a",
+   "#796a61",
+   "#8b7e6e",
+   "#a6b1c2"
+  ]
+ },
+ "scene-C": {
+  "scene": "C",
+  "colors": [
+   "#39261f",
+   "#3f3f34",
+   "#6b4726",
+   "#76583e",
+   "#a2692d"
+  ]
+ },
+ "scene-D": {
+  "scene": "D",
+  "colors": [
+   "#3d3629",
+   "#5a4e42",
+   "#6d6443",
+   "#906c58",
+   "#ac8166"
+  ]
+ },
+ "scene-E": {
+  "scene": "E",
+  "colors": [
+   "#232519",
+   "#343636",
+   "#434643",
+   "#575c41",
+   "#7b8483"
+  ]
+ },
+ "scene-F": {
+  "scene": "F",
+  "colors": [
+   "#392a16",
+   "#514839",
+   "#5f676f",
+   "#8c8953",
+   "#d1c0aa"
+  ]
+ },
+ "scene-G": {
+  "scene": "G",
+  "colors": [
+   "#66686c",
+   "#8b8f92",
+   "#96afcb",
+   "#cccac9",
+   "#d1cfcb"
+  ]
+ },
+ "scene-H": {
+  "scene": "H",
+  "colors": [
+   "#65392e",
+   "#74483e",
+   "#8e5848",
+   "#8d8485",
+   "#d0d2dd"
+  ]
+ },
+ "vision3-50d": {
+  "scene": "A",
+  "colors": [
+   "#2d261a",
+   "#464336",
+   "#65574c",
+   "#897364",
+   "#bb9c7e"
+  ]
+ },
+ "vision3-250d": {
+  "scene": "A",
+  "colors": [
+   "#3f2f1e",
+   "#59472d",
+   "#6b5f3a",
+   "#85776c",
+   "#b5997e"
+  ]
+ },
+ "vision3-200t": {
+  "scene": "A",
+  "colors": [
+   "#312c22",
+   "#524437",
+   "#605c5d",
+   "#847770",
+   "#ada090"
+  ]
+ },
+ "vision3-500t": {
+  "scene": "A",
+  "colors": [
+   "#343839",
+   "#534d48",
+   "#67615c",
+   "#787d85",
+   "#a59f9b"
+  ]
+ },
+ "ektachrome-100d": {
+  "scene": "A",
+  "colors": [
+   "#241c13",
+   "#403f1b",
+   "#5b5641",
+   "#8c782f",
+   "#c49b7e"
+  ]
+ },
+ "double-x": {
+  "scene": "A",
+  "colors": [
+   "#1e1e1e",
+   "#3d3d3d",
+   "#565656",
+   "#777777",
+   "#a5a5a5"
+  ]
+ },
+ "tri-x-7266": {
+  "scene": "A",
+  "colors": [
+   "#171717",
+   "#373737",
+   "#535353",
+   "#777777",
+   "#a9a9a9"
+  ]
+ },
+ "portra-160": {
+  "scene": "A",
+  "colors": [
+   "#402f1e",
+   "#514b36",
+   "#6c5c4d",
+   "#6f7c8e",
+   "#96a1b0"
+  ]
+ },
+ "portra-400": {
+  "scene": "A",
+  "colors": [
+   "#33301a",
+   "#61421f",
+   "#6d5d33",
+   "#9e7143",
+   "#ba9b7a"
+  ]
+ },
+ "portra-800": {
+  "scene": "A",
+  "colors": [
+   "#47321b",
+   "#574f3b",
+   "#716154",
+   "#927c68",
+   "#c0a084"
+  ]
+ },
+ "ektar-100": {
+  "scene": "A",
+  "colors": [
+   "#321e0a",
+   "#443e39",
+   "#675923",
+   "#a86c2c",
+   "#c59b75"
+  ]
+ },
+ "gold-200": {
+  "scene": "A",
+  "colors": [
+   "#342916",
+   "#5d4214",
+   "#775c13",
+   "#9a7252",
+   "#c99b72"
+  ]
+ },
+ "ultramax-400": {
+  "scene": "A",
+  "colors": [
+   "#38240f",
+   "#5c3d1a",
+   "#6e5c17",
+   "#937252",
+   "#c09b77"
+  ]
+ },
+ "e100": {
+  "scene": "A",
+  "colors": [
+   "#2c1e05",
+   "#54371a",
+   "#685336",
+   "#8a7835",
+   "#be9d7d"
+  ]
+ },
+ "tri-x-400": {
+  "scene": "A",
+  "colors": [
+   "#1b1b1b",
+   "#393939",
+   "#545454",
+   "#777777",
+   "#a7a6a7"
+  ]
+ },
+ "tmax-100": {
+  "scene": "A",
+  "colors": [
+   "#252525",
+   "#414141",
+   "#585858",
+   "#787878",
+   "#a3a3a3"
+  ]
+ },
+ "tmax-400": {
+  "scene": "A",
+  "colors": [
+   "#212121",
+   "#3e3e3e",
+   "#575757",
+   "#787878",
+   "#a4a4a4"
+  ]
+ },
+ "hp5": {
+  "scene": "A",
+  "colors": [
+   "#303030",
+   "#4b4b4b",
+   "#616161",
+   "#7e7e7e",
+   "#a7a6a7"
+  ]
+ },
+ "fp4": {
+  "scene": "A",
+  "colors": [
+   "#232323",
+   "#404040",
+   "#585858",
+   "#787878",
+   "#a3a3a3"
+  ]
+ },
+ "delta-100": {
+  "scene": "A",
+  "colors": [
+   "#2c2c2c",
+   "#464646",
+   "#5c5c5c",
+   "#797979",
+   "#a0a0a0"
+  ]
+ },
+ "delta-400": {
+  "scene": "A",
+  "colors": [
+   "#2b2b2b",
+   "#464646",
+   "#5d5d5d",
+   "#7d7d7d",
+   "#a7a6a7"
+  ]
+ },
+ "provia": {
+  "scene": "A",
+  "colors": [
+   "#302516",
+   "#513f25",
+   "#5e5856",
+   "#8d725e",
+   "#8da6c4"
+  ]
+ },
+ "velvia": {
+  "scene": "A",
+  "colors": [
+   "#2c1703",
+   "#4e3903",
+   "#654f40",
+   "#92781f",
+   "#ca9d71"
+  ]
+ },
+ "astia": {
+  "scene": "A",
+  "colors": [
+   "#42301f",
+   "#59492c",
+   "#6c5c4f",
+   "#85776c",
+   "#93a1b0"
+  ]
+ },
+ "classic-chrome": {
+  "scene": "A",
+  "colors": [
+   "#252019",
+   "#42411f",
+   "#56584e",
+   "#657a95",
+   "#a5a49b"
+  ]
+ },
+ "classic-neg": {
+  "scene": "A",
+  "colors": [
+   "#281903",
+   "#453a1c",
+   "#5f5441",
+   "#8c7740",
+   "#99aac0"
+  ]
+ },
+ "nostalgic-neg": {
+  "scene": "A",
+  "colors": [
+   "#463214",
+   "#594d34",
+   "#71604f",
+   "#907a69",
+   "#be9f7e"
+  ]
+ },
+ "eterna": {
+  "scene": "A",
+  "colors": [
+   "#3e3831",
+   "#534e42",
+   "#5c6363",
+   "#7c7877",
+   "#a5978c"
+  ]
+ },
+ "eterna-bb": {
+  "scene": "A",
+  "colors": [
+   "#1c1810",
+   "#3b382e",
+   "#56524f",
+   "#7f756b",
+   "#b1a59c"
+  ]
+ },
+ "reala": {
+  "scene": "A",
+  "colors": [
+   "#30342c",
+   "#4e4a46",
+   "#69613d",
+   "#8d7c49",
+   "#b89c86"
+  ]
+ },
+ "pro-neg-std": {
+  "scene": "A",
+  "colors": [
+   "#3e3427",
+   "#5a4935",
+   "#6f5c49",
+   "#867667",
+   "#ac9984"
+  ]
+ },
+ "acros": {
+  "scene": "A",
+  "colors": [
+   "#212121",
+   "#3e3e3e",
+   "#565656",
+   "#787878",
+   "#a4a4a4"
+  ]
+ },
+ "sepia": {
+  "scene": "A",
+  "colors": [
+   "#402c18",
+   "#594631",
+   "#6f5c47",
+   "#8d7964",
+   "#b4a18c"
+  ]
+ },
+ "temperature": {
+  "scene": "A",
+  "colors": [
+   "#392e0d",
+   "#6b4016",
+   "#715c3a",
+   "#9d734d",
+   "#cb996f"
+  ]
+ },
+ "saturation": {
+  "scene": "A",
+  "colors": [
+   "#34281a",
+   "#613e1c",
+   "#765532",
+   "#5e7ea7",
+   "#b59e78"
+  ]
+ },
+ "contrast": {
+  "scene": "A",
+  "colors": [
+   "#241407",
+   "#523010",
+   "#5f4f45",
+   "#907054",
+   "#92adcf"
+  ]
+ },
+ "rolloff": {
+  "scene": "A",
+  "colors": [
+   "#382d1e",
+   "#46463b",
+   "#5d5754",
+   "#836d59",
+   "#ac8d78"
+  ]
+ },
+ "shadow-detail": {
+  "scene": "A",
+  "colors": [
+   "#3f403b",
+   "#615928",
+   "#756861",
+   "#7389a6",
+   "#9aadc4"
+  ]
+ },
+ "warm-cool": {
+  "scene": "A",
+  "colors": [
+   "#242623",
+   "#444523",
+   "#625a36",
+   "#8e725a",
+   "#93a6bf"
+  ]
+ },
+ "monochrome": {
+  "scene": "A",
+  "colors": [
+   "#2a2a2a",
+   "#454545",
+   "#5b5b5b",
+   "#787878",
+   "#a1a1a1"
+  ]
+ },
+ "grain": {
+  "scene": "A",
+  "colors": [
+   "#352818",
+   "#594026",
+   "#64594d",
+   "#8d735c",
+   "#ba9a80"
+  ]
+ },
+ "grading": {
+  "scene": "A",
+  "colors": [
+   "#1a251b",
+   "#4c3a2a",
+   "#605448",
+   "#81784d",
+   "#b39f8d"
+  ]
+ },
+ "bleach": {
+  "scene": "A",
+  "colors": [
+   "#1b1c17",
+   "#42382e",
+   "#585451",
+   "#707986",
+   "#aea59a"
+  ]
+ },
+ "teal-orange": {
+  "scene": "A",
+  "colors": [
+   "#192327",
+   "#4c3a2a",
+   "#5f5451",
+   "#8c783a",
+   "#ca9a74"
+  ]
+ },
+ "film-emulation": {
+  "scene": "A",
+  "colors": [
+   "#373320",
+   "#61452a",
+   "#616057",
+   "#8e7945",
+   "#96a1b2"
+  ]
+ },
+ "matte-look": {
+  "scene": "A",
+  "colors": [
+   "#404236",
+   "#5e5836",
+   "#726762",
+   "#89817a",
+   "#b3a190"
+  ]
+ },
+ "kodak-2383": {
+  "scene": "A",
+  "colors": [
+   "#2e1a08",
+   "#4d3b0f",
+   "#665242",
+   "#a56d32",
+   "#cc9c73"
+  ]
+ },
+ "ultra-contrast": {
+  "scene": "A",
+  "colors": [
+   "#483e29",
+   "#685139",
+   "#6f6866",
+   "#7287a2",
+   "#97aac1"
+  ]
+ },
+ "black-dfx": {
+  "scene": "A",
+  "colors": [
+   "#3a2c1e",
+   "#52491f",
+   "#645b57",
+   "#857568",
+   "#8ea3bc"
+  ]
+ },
+ "alexa-35": {
+  "scene": "A",
+  "colors": [
+   "#2e3322",
+   "#4a4a3a",
+   "#705941",
+   "#667d99",
+   "#b39a80"
+  ]
+ },
+ "architecture-documentary": {
+  "scene": "A",
+  "colors": [
+   "#2a2d1c",
+   "#594026",
+   "#6b583f",
+   "#997145",
+   "#b79c80"
+  ]
+ },
+ "naturalism": {
+  "scene": "E",
+  "colors": [
+   "#282824",
+   "#363c28",
+   "#444943",
+   "#565b5c",
+   "#7c8383"
+  ]
+ },
+ "social-realism": {
+  "scene": "D",
+  "colors": [
+   "#3b2918",
+   "#53473d",
+   "#605e5c",
+   "#7a706a",
+   "#928a82"
+  ]
+ },
+ "everyday": {
+  "scene": "F",
+  "colors": [
+   "#3c3022",
+   "#4e4d49",
+   "#6c6760",
+   "#8d8759",
+   "#ccbcab"
+  ]
+ },
+ "axial-formalism": {
+  "scene": "B",
+  "colors": [
+   "#43372b",
+   "#64503e",
+   "#766a5e",
+   "#857e7c",
+   "#bfad9f"
+  ]
+ },
+ "spatial-narrative": {
+  "scene": "B",
+  "colors": [
+   "#3e3121",
+   "#5a4e42",
+   "#6e6a67",
+   "#7e8084",
+   "#cfaf93"
+  ]
+ },
+ "minimalism": {
+  "scene": "G",
+  "colors": [
+   "#696969",
+   "#8b8d8f",
+   "#a1a6ad",
+   "#c2c2c2",
+   "#c7c7c5"
+  ]
+ },
+ "monumental": {
+  "scene": "H",
+  "colors": [
+   "#4e2a26",
+   "#5f3e39",
+   "#7d534a",
+   "#8a8589",
+   "#e1e8f6"
+  ]
+ },
+ "poetic-realism": {
+  "scene": "A",
+  "colors": [
+   "#40372a",
+   "#584f30",
+   "#686154",
+   "#727c88",
+   "#aa9988"
+  ]
+ },
+ "urban-nostalgia": {
+  "scene": "C",
+  "colors": [
+   "#3d3127",
+   "#544236",
+   "#71502e",
+   "#7f603f",
+   "#997350"
+  ]
+ },
+ "liminal": {
+  "scene": "B",
+  "colors": [
+   "#2d3943",
+   "#4a525a",
+   "#5f6b79",
+   "#757e89",
+   "#a7afb8"
+  ]
+ },
+ "noir": {
+  "scene": "C",
+  "colors": [
+   "#131313",
+   "#2a2a2a",
+   "#404040",
+   "#545454",
+   "#707070"
+  ]
+ },
+ "chiaroscuro": {
+  "scene": "B",
+  "colors": [
+   "#301100",
+   "#45382a",
+   "#6b5743",
+   "#817162",
+   "#c9b096"
+  ]
+ },
+ "atmospheric-scifi": {
+  "scene": "C",
+  "colors": [
+   "#323c46",
+   "#474b4f",
+   "#545961",
+   "#4a6c93",
+   "#7d776e"
+  ]
+ },
+ "urban-neon": {
+  "scene": "C",
+  "colors": [
+   "#2e1b06",
+   "#183969",
+   "#55423b",
+   "#2264b6",
+   "#9b6633"
+  ]
+ },
+ "retro-film": {
+  "scene": "D",
+  "colors": [
+   "#534029",
+   "#6e5837",
+   "#846940",
+   "#9c7559",
+   "#a48f76"
+  ]
+ },
+ "editorial": {
+  "scene": "A",
+  "colors": [
+   "#2a1f10",
+   "#44401f",
+   "#655a1c",
+   "#8f7154",
+   "#bb9d81"
+  ]
+ },
+ "pro-mist-1-8": {
+  "scene": "C",
+  "colors": [
+   "#2e2a27",
+   "#413c40",
+   "#694826",
+   "#3b669c",
+   "#a2692d"
+  ]
+ },
+ "pro-mist-1-4": {
+  "scene": "C",
+  "colors": [
+   "#33291f",
+   "#413c40",
+   "#634a2c",
+   "#3b669c",
+   "#906f4a"
+  ]
+ },
+ "glimmerglass": {
+  "scene": "C",
+  "colors": [
+   "#33291f",
+   "#413c40",
+   "#66482e",
+   "#795836",
+   "#8d6f47"
+  ]
+ },
+ "pearlescent": {
+  "scene": "C",
+  "colors": [
+   "#39261f",
+   "#4e3a25",
+   "#634a2c",
+   "#795836",
+   "#986d3e"
+  ]
+ },
+ "hollywood-black-magic": {
+  "scene": "C",
+  "colors": [
+   "#33291f",
+   "#3b3e46",
+   "#66482e",
+   "#3b669c",
+   "#a36929"
+  ]
+ },
+ "black-frost": {
+  "scene": "C",
+  "colors": [
+   "#39261f",
+   "#3f3f34",
+   "#694826",
+   "#3b669c",
+   "#966b43"
+  ]
+ },
+ "halation": {
+  "scene": "C",
+  "colors": [
+   "#2e2a27",
+   "#413c40",
+   "#315580",
+   "#76583e",
+   "#956c41"
+  ]
+ },
+ "diffusion": {
+  "scene": "C",
+  "colors": [
+   "#2e2a27",
+   "#413c40",
+   "#66482e",
+   "#3867a0",
+   "#a2692d"
+  ]
+ },
+ "streak": {
+  "scene": "C",
+  "colors": [
+   "#39261f",
+   "#4e3a25",
+   "#5c4b41",
+   "#7b5930",
+   "#9b6c3e"
+  ]
+ },
+ "nd": {
+  "scene": "A",
+  "colors": [
+   "#261d12",
+   "#422e1c",
+   "#47413e",
+   "#64592f",
+   "#896f5c"
+  ]
+ },
+ "gnd": {
+  "scene": "A",
+  "colors": [
+   "#2a231a",
+   "#3f3b37",
+   "#5e4f3f",
+   "#776557",
+   "#938d7b"
+  ]
+ },
+ "cpl": {
+  "scene": "A",
+  "colors": [
+   "#372718",
+   "#503d26",
+   "#725330",
+   "#80746b",
+   "#a9a18d"
+  ]
+ },
+ "uv-clear": {
+  "scene": "A",
+  "colors": [
+   "#282e23",
+   "#514810",
+   "#6a584a",
+   "#8b7941",
+   "#a9a18d"
+  ]
+ },
+ "vignette": {
+  "scene": "A",
+  "colors": [
+   "#282408",
+   "#3c3d1f",
+   "#4b4f47",
+   "#6c6653",
+   "#9a8a7d"
+  ]
+ }
+}

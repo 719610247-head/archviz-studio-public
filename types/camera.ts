@@ -30,6 +30,7 @@ export interface CameraShot {
 
 export interface CameraSettings {
   shot?: CameraShot;
+  expression?: {aperture?: number; depth?: "shallow"|"moderate"|"deep"; motion?: "freeze"|"blur"|"long"};
   face?: BoxFace;
   azimuth: number;
   height: number;

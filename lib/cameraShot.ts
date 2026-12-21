@@ -1,8 +1,9 @@
+import { lensUse } from "@/data/professionalKnowledge";
 import { bounds, basis, fov, modes, ortho } from "@/lib/camera3d/camera";
 import { frameRatios } from "@/types/camera";
 import type { CameraSettings, CameraView, Vector3 } from "@/types/camera";
 
-const frames = { ...frameRatios, "9:16": 9/16, "3:4": 3/4, "21:9": 21/9 };
+const frames = { ...frameRatios, "9:16": 9/16, "3:4": 3/4, "4:5":4/5, "2.39:1":2.39, "21:9": 21/9 };
 const enModes = {
   one: "one-point perspective", two: "two-point perspective", three: "free three-point perspective",
   standard: "standard orthographic view", iso: "isometric view", axon: "custom axonometric view"
@@ -42,7 +43,7 @@ export function describeView(v:CameraView) {
   const pitch=level?pair("光轴水平","a level optical axis"):v.pitch>0?pair("仰视","an upward tilt"):v.pitch< -55?pair("鸟瞰","a bird’s-eye angle"):pair("俯视","a downward tilt");
   const elevation=basis(v).E[1]/v.dims[2];
   const station=elevation>1?pair("高机位","an elevated camera"):elevation<.25?pair("低机位","a low camera"):pair("建筑中下部高度取景","a camera below roof level");
-  const lens=v.focal<32?pair("广角，突出近远层次","wide angle with strong near-to-far separation"):v.focal>70?pair("长焦，收窄取景","telephoto with a narrow field of view"):pair("自然视野","a natural field of view");
+  const lens=lensUse(v.focal);
   const frame=Object.entries(frames).find(([,r])=>Math.abs(r-v.ratio)<1e-8)?.[0]??fmt(v.ratio)+":1";
   const [x,y]=bounds(v).center;
   const placement=pair((x<-.18?"偏左":x>.18?"偏右":"水平居中")+(y>.18?"、偏上":y<-.18?"、偏下":""),(x<-.18?"left of center":x>.18?"right of center":"horizontally centered")+(y>.18?", high in the frame":y<-.18?", low in the frame":""));

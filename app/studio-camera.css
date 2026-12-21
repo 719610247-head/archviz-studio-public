@@ -77,3 +77,13 @@
 @media(prefers-reduced-transparency:reduce),(prefers-contrast:more) {
   .studio-home.v21 .camera-workbench {background:var(--studio-paper);backdrop-filter:none}
 }
+.camera-editor .focal-combo {position:relative;width:53%;display:flex;min-width:0}
+.camera-editor .focal-combo #focal {width:100%;padding-right:34px}
+.camera-editor #focal::-webkit-inner-spin-button {appearance:none}
+.camera-editor #focalToggle {position:absolute;inset:0 0 0 auto;width:32px;border:0;border-left:1px solid var(--hair);background:transparent;color:var(--ink);cursor:pointer;line-height:1;font-size:17px}
+.camera-editor #focalToggle[aria-expanded=true] {color:var(--blue);background:var(--pressed);border-radius:0 12px 12px 0}
+.camera-editor .focal-combo #focalList {position:absolute;z-index:4;top:calc(100% + 4px);width:100%;height:auto;padding:4px;background:var(--studio-surface);box-shadow:var(--lift);scrollbar-width:thin}
+.camera-editor #focalList option {padding:6px 8px;border-radius:8px}
+.camera-editor #focalList option:is(:checked,:hover) {color:var(--blue);background:var(--pressed)}
+
+.studio-home .camera-inspector details[open]:has(#focalToggle[aria-expanded=true])::details-content {overflow:visible}

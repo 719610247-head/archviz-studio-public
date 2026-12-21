@@ -45,7 +45,7 @@ function selectedCaseRules(input: PromptInput) {
   );
 }
 
-export function composeStructuredPrompt(input: PromptInput, model: PromptSections = {}, controlTranslations: {region:Bilingual; instruction:Bilingual}[] = []): Bilingual & { trace: PromptTrace } {
+export function composeStructuredPrompt(input: PromptInput, model: PromptSections = {}, controlTranslations: {region:Bilingual; instruction:Bilingual}[] = [], translated?: {brief:Bilingual; notes:Bilingual}): Bilingual & { trace: PromptTrace } {
   const camera = input.camera && cameraInstruction(input.camera);
   const style = cinematicTreatment(input);
   const imaging = imagingTreatment(input);
@@ -59,10 +59,10 @@ export function composeStructuredPrompt(input: PromptInput, model: PromptSection
     exclusions: [],
     contextCaseIds: model.subject ? [main, ...(edit ? [edit] : [])].map(record => `case:${record.id}`) : []
   };
-  for (const item of input.references.filter(reference => !references.includes(reference))) {
+  for (const item of input.references.filter(reference => !eligibleReferences({...input,references:[reference]}).length)) {
     trace.exclusions?.push({
       label: item.sourceName ? { zh: item.sourceName + " · " + item.category.zh, en: item.sourceName + " · " + item.category.en } : item.category,
-      reason: { zh: "项目已指定取景，参考图视角不覆盖该设置。", en: "The project viewpoint is already specified. Reference framing does not override it." }
+      reason: { zh: "参考属性超出用途，或与锁定镜头、指定光色冲突。", en: "The element is out of scope or conflicts with locked framing or explicit light and color." }
     });
   }
   for (const key of style.blocked) {
@@ -75,10 +75,12 @@ export function composeStructuredPrompt(input: PromptInput, model: PromptSection
         : { zh: "已有明确要求，影视风格不覆盖该维度。", en: "An explicit direction takes priority over the cinematic preset." }
     });
   }
+  if(style.cameraConflict)trace.exclusions?.push({entryId:"film:"+input.cinematic?.id,label:{zh:"构图",en:"Composition"},
+    reason:{zh:"轴线取景建议与锁定镜头冲突。",en:"Axial framing conflicts with the locked camera."}});
   for (const preset of imaging) for (const key of preset.blocked) {
     trace.exclusions?.push({
       entryId: `imaging:${preset.item.id}`, label: styleDimensionLabels[key],
-      reason: { zh: "已有明确要求，成像预设不覆盖该维度。", en: "An explicit direction takes priority over the imaging preset." }
+      reason: preset.reflectionBlocked ? {zh:"保留反射的要求优先。",en:"The instruction to retain reflections takes priority."} : { zh: "同类后期或明确要求优先。", en: "Explicit directions and overlapping post-production settings take priority." }
     });
   }
   const append = (section: SectionKey, text: Bilingual | undefined, origin: PromptOrigin,
@@ -94,7 +96,7 @@ export function composeStructuredPrompt(input: PromptInput, model: PromptSection
   };
 
   const sameText = (value: string): Bilingual => ({ zh: value, en: value });
-  const rawBrief = input.brief === sampleBrief.zh || input.brief === sampleBrief.en ? sampleBrief : sameText(input.brief);
+  const rawBrief = input.brief === sampleBrief.zh || input.brief === sampleBrief.en ? sampleBrief : translated?.brief ?? sameText(input.brief);
   if (input.original && input.reframeOriginal && camera) {
     append("view", {
       zh: "以原图为图生图内容参考。用锁定的新机位取代原有构图与取景方向，保留建筑体量、开口、材质和场地关系。",
@@ -121,10 +123,11 @@ export function composeStructuredPrompt(input: PromptInput, model: PromptSection
   append("subject", sceneLabels[input.scene], "user", { label: { zh: "生成任务", en: "Output task" } });
   const subject=model.subject && !contradictsBrief(input.brief+" "+input.notes,model.subject.zh+" "+model.subject.en)?model.subject:undefined;
   append("subject", subject ?? rawBrief, subject ? "model" : "user");
-  append("subject", sameText(input.notes), "user", { label: { zh: "附加约束", en: "Additional constraints" } });
+  append("subject", translated?.notes ?? sameText(input.notes), "user", { label: { zh: "附加约束", en: "Additional constraints" } });
   const normalSections = ["architecture", "materials", "lighting", "entourage", "style"] as const;
   for (const key of normalSections) append(key, model[key] ?? base[key], model[key] ? "model" : "rule");
   for (const reference of references) append(reference.section ?? sectionForReference(reference.category), reference.instruction, "reference", {
+    entryId:reference.sourceId ? "reference:"+reference.sourceId+":"+reference.purpose : undefined,
     label: reference.sourceName ? sameText(reference.sourceName) : reference.category
   });
   for (const idea of input.inspiration) append("style", idea, "preset", {
@@ -171,13 +174,23 @@ export function composeStructuredPrompt(input: PromptInput, model: PromptSection
   }
 
   function compose(locale: Locale) {
-    const order=["subject","architecture","view","materials","lighting","entourage","edits","references","style","negative"] as const;
-    return order.flatMap(key => {
-      const items=trace.entries.filter(line=>key==="references"?line.origin==="reference":line.section===key && line.origin!=="reference");
-      const content=combine(locale,items.map(line=>line.text[locale]));
+    const imagingEntry=(line:PromptContribution)=>line.entryId?.startsWith("imaging:");
+    const categories: [Bilingual,(line:PromptContribution)=>boolean][]=[
+      [{zh:"建筑主体与生成意图",en:"Subject and visualization intent"},line=>line.section==="subject"],
+      [{zh:"建筑特征与保留项",en:"Architectural features and preservation"},line=>line.section==="architecture"],
+      [{zh:"摄影机与构图",en:"Camera and composition"},line=>line.section==="view"],
+      [{zh:"材料与局部控制",en:"Materials and regional controls"},line=>line.section==="materials"||line.section==="edits"],
+      [{zh:"光线与环境",en:"Light and environment"},line=>line.section==="lighting" || (line.section==="entourage" && line.origin==="reference" && line.entryId?.endsWith(":environment")===true)],
+      [{zh:"色彩与影视风格",en:"Color and cinematic character"},line=>line.section==="style" && !imagingEntry(line) && line.origin!=="rule" && line.origin!=="model"],
+      [{zh:"胶片、滤镜与成像",en:"Film, filters and imaging"},line=>line.section==="style" && !!imagingEntry(line)],
+      [{zh:"人物尺度与配景",en:"Human scale and context"},line=>line.section==="entourage" && !(line.origin==="reference" && line.entryId?.endsWith(":environment"))],
+      [{zh:"质量要求",en:"Quality requirements"},line=>line.section==="style" && (line.origin==="rule"||line.origin==="model")],
+      [sectionTitles.negative,line=>line.section==="negative"]
+    ];
+    return categories.flatMap(([title,applies])=>{
+      const content=combine(locale,trace.entries.filter(applies).map(line=>line.text[locale]));
       if(!content)return [];
-      const title=key==="references"?(locale==="zh"?"已采用的参考要素":"Adopted Reference Details"):sectionTitles[key][locale];
-      return [(locale==="zh"?"【"+title+"】":"["+title+"]")+"\n"+content];
+      return [(locale==="zh"?"【"+title.zh+"】":"["+title.en+"]")+"\n"+content];
     }).join("\n\n");
   }
 

@@ -1,5 +1,6 @@
 "use client";
 
+import {Thumb} from "./VisualLibrary";
 import { useEffect, useMemo, useRef, useState } from "react";
 import { ArchitecturalStroke, pavilionImage } from "@/components/ArchitecturalStroke";
 import { StudioIcon } from "@/components/StudioIcon";
@@ -10,15 +11,15 @@ import { PublicGuide } from "@/components/PublicGuide";
 import type { KnowledgeView } from "@/components/StudioKnowledge";
 import { StudioChannels } from "@/components/StudioChannels";
 import { ReferenceDirections } from "@/components/ReferenceDirections";
-import { purposesOf, referenceElements, referencePurposes } from "@/lib/referencePurpose";
+import { compileReference, purposesOf, referenceElements, referencePurposes } from "@/lib/referencePurpose";
 import { contradictsBrief } from "@/lib/promptConflicts";
 import { inferScene } from "@/lib/generationIntent";
 import { StudioReferenceAnalysis } from "@/components/StudioReferenceAnalysis";
 import { referenceSectionFor } from "@/data/referenceSections";
 import { StudioCinema } from "@/components/StudioCinema";
 import { cameraInstruction, hasViewDescription, validateCameraSettings } from "@/lib/camera";
-import { cinematicTreatment, eligibleReferences } from "@/lib/cinematicTreatment";
-import { cinematicStyles } from "@/data/cinematicStyles";
+import { cinematicTreatment, conflictingReferences, eligibleReferences } from "@/lib/cinematicTreatment";
+import { resolveCinematicStyle } from "@/data/cinematicStyles";
 import { imagingPresets } from "@/data/imagingPresets";
 import type { CameraSettings } from "@/types/camera";
 import { StudioInspiration } from "@/components/StudioInspiration";
@@ -260,6 +261,14 @@ export function StudioWorkbench() {
     }
   }
 
+  const addStudy:import("./VisualLibrary").AddStudy=(asset,purpose)=>{
+    const id=crypto.randomUUID();
+    setReferences(items=>[...items,{id,name:asset.title[locale==="zh"?0:1]+" · "+asset.assetId,url:asset.fullImage,purposes:[purpose]}]);
+    setReferenceId(id);
+    setLibraryOpen(false);
+    markEdited();
+  };
+
   function loadExample(index=0) {
     if (!brief.trim()) setBrief(sampleBrief[locale]);
     if(publicEdition && index!==0){
@@ -340,7 +349,7 @@ export function StudioWorkbench() {
     setAnalysisErrors(current => ({ ...current, [reference.id]: "" }));
     try {
       const response = await studioRequest<{ elements: VisualElement[]; groupStatus: ReferenceStatusMap }>({
-        action: "analyze", refresh, image: await prepareReference(reference.url), brief:isOriginal ? "观察原图中可见的建筑身份和需要保留的特征。"+brief : "仅分析这些用途："+purposesOf(reference).map(p=>referencePurposes[p].zh).join("、")+"。\n"+brief
+        action: "analyze", refresh, purposes:isOriginal ? undefined : purposesOf(reference), image: await prepareReference(reference.url), brief:isOriginal ? "观察原图中可见的建筑身份和需要保留的特征。"+brief : "仅分析这些用途："+purposesOf(reference).map(p=>referencePurposes[p].zh).join("、")+"。\n"+brief
       }, controller.signal);
       if (controller.signal.aborted) return;
       if(isOriginal){
@@ -374,11 +383,10 @@ export function StudioWorkbench() {
   const input: PromptInput = {
     brief, scene, notes, camera, cinematic, imaging, original: Boolean(original),
     reframeOriginal: Boolean(original && camera && reframeOriginal),
-    references: adopted.map(({ element, reference }) => ({
-      sourceName: reference.name,
-      section: element.section ?? referenceSectionFor(element.category),
-      category: element.category, instruction: element.instruction
-    })),
+    references: adopted.flatMap(({ element, reference }) => {
+      const compiled=compileReference(element);
+      return compiled ? [{...compiled,sourceName:reference.name,sourceId:reference.id}] : [];
+    }),
     inspiration: appliedDirections.map(item => ({ ...item.instruction, presetId: item.id })),
     controls: channels.filter(c=>!original || !c.baseId || c.baseId===original.id).flatMap(channel => channel.regions
       .filter(region => region.confirmed!==false && region.instruction.trim() && (!(channel.type === "depth" || channel.type === "line") || !region.color)).map(region => {
@@ -391,8 +399,8 @@ export function StudioWorkbench() {
   };
   const suppressedReferenceCount = input.references.length - eligibleReferences(input).length;
   const treatment = cinematicTreatment(input);
-  const selectedStyle = cinematicStyles.find(style => style.id === cinematic?.id);
-  const imagingNames = imagingPresets.filter(item => item.id === imaging?.base || item.id === imaging?.filter)
+  const selectedStyle = resolveCinematicStyle(cinematic?.id);
+  const imagingNames = imagingPresets.filter(item => item.id === imaging?.[item.group])
     .map(item => item.name);
   const explicitView = [brief, notes].filter(hasViewDescription).join("\n");
   const referenceView = input.references.filter(item =>
@@ -408,7 +416,8 @@ export function StudioWorkbench() {
   const angleConflict=view && (/鸟瞰|bird.s.eye/i.test(creativeText) && view.pitch> -20 || /仰视|仰拍|upward tilt|looking up/i.test(creativeText)&&view.pitch< -2);
   const disputed = [...eligibleReferences(input).map(r=>({name:r.sourceName, text:r.instruction.zh+" "+r.instruction.en})),
     ...input.controls.map(c=>({name:c.region,text:c.instruction}))].find(d=>contradictsBrief(creativeText,d.text));
-  const conflict=!!disputed || (input.reframeOriginal && preserveView) || lensConflict || angleConflict;
+  const refConflict=conflictingReferences(input);
+  const conflict=!!refConflict || !!disputed || (input.reframeOriginal && preserveView) || lensConflict || angleConflict;
   async function generate() {
     if (!brief.trim() || generation || conflict) return;
     const snapshot = revision.current;
@@ -512,13 +521,13 @@ export function StudioWorkbench() {
 
           <div className="studio-inline studio-wrap studio-art-tools">
             <strong>{zh ? "细化条件" : "Refinements"}</strong>
-            <button className="studio-button" aria-pressed={!!camera} onClick={() => setCameraOpen("normal")}><StudioIcon name="lens" />
+            <button className="studio-button" aria-pressed={!!camera} onClick={() => setCameraOpen("normal")}>{referenceUrl?<img className="vl-mini" src={referenceUrl} alt=""/>:view?<Thumb locale={locale} id={view.mode}/>:<StudioIcon name="lens" />}
               {zh ? (camera ? "专业镜头 · 已锁定" : "专业镜头") : (camera ? "Camera · locked" : "Camera studio")}
             </button>
-            <button className="studio-button" aria-pressed={!!cinematic} onClick={() => setCinemaOpen("film")}><StudioIcon name="film" />
+            <button className="studio-button" aria-pressed={!!cinematic} onClick={() => setCinemaOpen("film")}>{selectedStyle?<Thumb locale={locale} id={selectedStyle.id}/>:<StudioIcon name="film" />}
               {zh ? "影视风格" : "Cinematic treatment"}{selectedStyle ? " · " + selectedStyle.title[locale] : ""}
             </button>
-            <button className="studio-button" aria-pressed={!!imaging} onClick={() => setCinemaOpen("imaging")}><StudioIcon name="filter" />
+            <button className="studio-button" aria-pressed={!!imaging} onClick={() => setCinemaOpen("imaging")}>{imaging?<Thumb locale={locale} id={imagingPresets.find(x=>x.id===imaging[x.group])?.id}/>:<StudioIcon name="filter" />}
               {zh ? "胶片与滤镜" : "Film and filters"}{imagingNames.length ? " · " + imagingNames.length : ""}
             </button>
           </div>
@@ -650,7 +659,7 @@ export function StudioWorkbench() {
                   : (zh ? "生成或更新后写入右侧" : "Added when you generate or update the prompt")}</span>
             </article>)}
           </section>}
-          {conflict && <p role="status" className="studio-conflict">{disputed?(zh?`“${disputed.name}”的已采纳要求与画面需求冲突。请调整该要素或需求。`:`An adopted direction from ${disputed.name} conflicts with the brief. Edit the direction or brief.`):lensConflict || angleConflict?(zh?"需求中的焦距或观察方向与已锁定镜头不同。请调整需求或重新应用镜头。":"The brief and locked lens specify different framing. Edit the brief or apply the intended lens."):(zh?"需求要求保留原构图，同时已选择换视角。请修改需求，或在专业镜头中取消换视角。":"The brief preserves the old composition while reframing is enabled. Edit the brief or turn off reframing.")}</p>}
+          {conflict && <p role="status" className="studio-conflict">{refConflict?(zh?"已采纳的参考属性互相冲突，请取消其中一项。":"Adopted reference qualities conflict. Deselect one.") : disputed?(zh?`“${disputed.name}”的已采纳要求与画面需求冲突。请调整该要素或需求。`:`An adopted direction from ${disputed.name} conflicts with the brief. Edit the direction or brief.`):lensConflict || angleConflict?(zh?"需求中的焦距或观察方向与已锁定镜头不同。请调整需求或重新应用镜头。":"The brief and locked lens specify different framing. Edit the brief or apply the intended lens."):(zh?"需求要求保留原构图，同时已选择换视角。请修改需求，或在专业镜头中取消换视角。":"The brief preserves the old composition while reframing is enabled. Edit the brief or turn off reframing.")}</p>}
           <div className="studio-row studio-generate">
             <span className="studio-muted" role="status">{result && !generation ? (edited ? (zh ? "输入已更新" : "Inputs updated") : (zh ? "提示词已生成" : "Prompt ready")) : ""}</span>
             <button className="studio-primary" aria-busy={generation} disabled={!brief.trim() || generation || conflict} onClick={() => void generate()}>
@@ -714,8 +723,8 @@ export function StudioWorkbench() {
       onChange={setConnection} onClose={() => setConnectionOpen(false)} />}
     {knowledgeView && <StudioKnowledge locale={locale} initial={knowledgeView} result={result} edited={edited}
       onClose={() => setKnowledgeView(null)} />}
-    {publicEdition && (guideOpen || libraryOpen) && <PublicGuide locale={locale} demos={libraryOpen} close={()=>{setGuideOpen(false);setLibraryOpen(false)}} choose={i=>{setLibraryOpen(false);loadExample(i)}} />}
-    {!publicEdition && <StudioInspiration locale={locale} open={libraryOpen} applied={inspiration} onClose={() => setLibraryOpen(false)} onToggle={toggleInspiration}
+    {publicEdition && (guideOpen || libraryOpen) && <PublicGuide add={addStudy} locale={locale} demos={libraryOpen} close={()=>{setGuideOpen(false);setLibraryOpen(false)}} choose={i=>{setLibraryOpen(false);loadExample(i)}} />}
+    {!publicEdition && <StudioInspiration add={addStudy} locale={locale} open={libraryOpen} applied={inspiration} onClose={() => setLibraryOpen(false)} onToggle={toggleInspiration}
       onUpload={() => { setLibraryOpen(false); referenceFiles.current?.click(); }} />}
   </div>;
 }

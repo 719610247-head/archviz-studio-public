@@ -1,14 +1,16 @@
 "use client";
+import {Library,type AddStudy} from "./VisualLibrary";
 import { useEffect, useRef } from "react";
 import type { Locale } from "@/types/workbench";
 
-export function PublicGuide({locale,demos,close,choose}:{locale:Locale;demos:boolean;close:()=>void;choose:(index:number)=>void}){
+export function PublicGuide({locale,demos,close,choose,add}:{add:AddStudy;locale:Locale;demos:boolean;close:()=>void;choose:(index:number)=>void}){
   const dialog=useRef<HTMLDialogElement>(null);
   const zh=locale==="zh";
   useEffect(()=>{dialog.current?.showModal();},[]);
   return <dialog ref={dialog} onClose={close} aria-labelledby="public-guide" className="studio-dialog">
     <header className="studio-row studio-tool-head"><h2 id="public-guide">{demos?(zh?"示例案例":"Demos"):(zh?"使用指南":"Guide")}</h2>
       <button className="studio-button" onClick={close}>{zh?"关闭":"Close"}</button></header>
+    {demos&&<Library add={add} locale={locale}/>}
     {demos ? <div className="studio-strip">{["exterior","interior","massing"].map((name,i)=><button className="studio-thumb" key={name} onClick={()=>choose(i)}>
       <img src={"/demos/"+name+".svg"} alt=""/><span>{(zh?["建筑外部","建筑室内","白模取景"]:["Exterior","Interior","Massing"])[i]}</span>
     </button>)}</div> : <ol>

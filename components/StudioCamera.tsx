@@ -1,5 +1,6 @@
 "use client";
 
+import {LensStudies} from "./LensStudies";
 import { useEffect, useRef, useState } from "react";
 import type { StudioImage } from "@/data/studioExamples";
 import { cameraInstruction, suggestCameraLocally, viewFromCamera } from "@/lib/camera";
@@ -53,6 +54,7 @@ export function StudioCamera({locale, brief, locked, original, initialReframe, o
   const dialog = useRef<HTMLDialogElement>(null);
   const surface = useRef<HTMLDivElement>(null);
   const editor = useRef<CameraEditor>();
+  const [lensKey,setLensKey]=useState("");
   const technical=useRef<HTMLParagraphElement>(null);
   const reading = useRef<HTMLParagraphElement>(null);
   const fishCanvas = useRef<HTMLCanvasElement>(null);
@@ -60,15 +62,17 @@ export function StudioCamera({locale, brief, locked, original, initialReframe, o
   const request = useRef<AbortController>();
   const mounted = useRef(false);
   const [fish, setFish] = useState(locked?.projection === "fisheye" ? locked : undefined);
+  const [expression,setExpression]=useState<CameraSettings["expression"]>(locked?.expression);
   const [reframe, setReframe] = useState(initialReframe);
   const [busy, setBusy] = useState(false);
   const [inferring, setInferring] = useState(false);
   const [message, setMessage] = useState("");
 
   useEffect(() => {
+    const trigger=document.activeElement;
     mounted.current = true;
     if (!dialog.current?.open) dialog.current?.showModal();
-    return () => { mounted.current = false; request.current?.abort(); };
+    return () => { if(trigger instanceof HTMLElement) trigger.focus({preventScroll:true}); mounted.current = false; request.current?.abort(); };
   }, []);
 
   useEffect(() => {
@@ -79,6 +83,7 @@ export function StudioCamera({locale, brief, locked, original, initialReframe, o
     }
     if (!surface.current) return;
     const active = mountCameraEditor(surface.current, seed.current, locale, view => {
+      setLensKey(view.mode+":"+view.focal);
       if (reading.current) reading.current.textContent = describeView(view)[locale];
       if(technical.current)technical.current.textContent=technicalDescription(view)[locale];
     });
@@ -131,7 +136,7 @@ export function StudioCamera({locale, brief, locked, original, initialReframe, o
         image = await snapshot.image;
       }
       if (!mounted.current) return;
-      if (apply) { onApply(settings, reframe, image); return; }
+      if (apply) { onApply({...settings,expression}, reframe, image); return; }
       const url = URL.createObjectURL(image);
       const link = document.createElement("a");
       link.href = url;
@@ -164,7 +169,23 @@ export function StudioCamera({locale, brief, locked, original, initialReframe, o
         onChange={e => { const value = e.target.valueAsNumber; if (value >= 100 && value <= 180) setFish({...fish, fishFov:value}); }} /> °</label>
       <button className="studio-button" onClick={() => { seed.current=viewFromCamera({...fish,projection:"perspective",verticals:false});setFish(undefined); }}>{zh ? "改用三维透视取景" : "Switch to 3D perspective"}</button>
     </section> : <div ref={surface} className="camera-editor" />}
-    <details className="camera-reading"><summary>{zh ? "镜头描述" : "Camera description"}</summary><p ref={reading}/>{!fish && <details><summary>{zh?"技术参数":"Technical parameters"}</summary><p ref={technical}/></details>}</details>
+    <details className="camera-reading">
+      <summary>{zh?"摄影表达 · 仅用于提示词":"Photographic expression · prompt only"}</summary>
+      <div className="studio-inline studio-wrap">
+        <label>{zh?"光圈意向":"Aperture cue"}<select value={expression?.aperture??""} onChange={e=>setExpression({...expression,aperture:Number(e.target.value)||undefined})}>
+          <option value="">{zh?"无":"None"}</option>{[1.4,2.8,4,5.6,8,11,16].map(value=><option key={value} value={value}>f/{value}</option>)}
+        </select></label>
+        <label>{zh?"景深意向":"Depth-of-field cue"}<select value={expression?.depth??""} onChange={e=>setExpression({...expression,depth:(e.target.value||undefined) as NonNullable<CameraSettings["expression"]>["depth"]})}>
+          <option value="">{zh?"无":"None"}</option><option value="shallow">{zh?"浅":"Shallow"}</option><option value="moderate">{zh?"中":"Moderate"}</option><option value="deep">{zh?"深":"Deep"}</option>
+        </select></label>
+        <label>{zh?"运动表达":"Motion cue"}<select value={expression?.motion??""} onChange={e=>setExpression({...expression,motion:(e.target.value||undefined) as NonNullable<CameraSettings["expression"]>["motion"]})}>
+          <option value="">{zh?"无":"None"}</option><option value="freeze">{zh?"凝固":"Freeze"}</option><option value="blur">{zh?"轻微模糊":"Motion blur"}</option><option value="long">{zh?"长曝光":"Long exposure"}</option>
+        </select></label>
+      </div>
+    </details>
+    {!fish&&<LensStudies lensKey={lensKey} locale={locale} editor={()=>editor.current}/>}
+    <details className="camera-reading"><summary>{zh ? "镜头描述" : "Camera description"}</summary><p ref={reading}/></details>
+    {!fish && <details className="camera-reading"><summary>{zh?"技术参数":"Technical parameters"}</summary><p ref={technical}/></details>}
     <p role="status" className="studio-muted camera-message">{message}</p>
     <footer className="camera-actions">
       <button className="studio-link" disabled={!brief.trim() || busy || inferring} onClick={infer}>{inferring ? (zh ? "识别中…" : "Reading…") : (zh ? "从描述建议镜头" : "Suggest from brief")}</button>
